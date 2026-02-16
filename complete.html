@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Completed Tasks | Task Management System</title>
+    <style>
+        /* Completed Tasks Page Specific Styling */
+
+/* Completed Table Header */
+#completedTable th {
+    background: #1e3c72;
+    color: white;
+    text-align: left;
+    padding: 15px;
+}
+
+/* Table rows */
+#completedTable td {
+    padding: 12px;
+}
+
+/* Alternating row colors */
+#completedTable tr:nth-child(even) {
+    background: #f2f2f2;
+}
+
+/* Completed status */
+#completedTable .completed {
+    color: green;
+    font-weight: bold;
+}
+
+/* Table container styling for spacing */
+.content h2 {
+    margin-bottom: 20px;
+}
+
+/* Add some shadow to table */
+#completedTable {
+    width: 100%;
+    background: white;
+    border-collapse: collapse;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+    </style>
+</head>
+<body>
+
+<header class="topbar">
+    <h1>Task Management System</h1>
+    <a href="login.html" class="logout">Logout</a>
+</header>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <ul>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="tasks.html">My Tasks</a></li>
+            <li><a href="add-task.html">Add Task</a></li>
+            <li class="active"><a href="complete.html">Completed Tasks</a></li>
+            <li><a href="profile.html">Profile</a></li>
+        </ul>
+    </aside>
+
+    <main class="content">
+        <h2>Completed Tasks</h2>
+
+        <table id="completedTable">
+            <tr>
+                <th>#</th>
+                <th>Task Name</th>
+                <th>Status</th>
+                <th>Priority</th>
+                <th>Due Date</th>
+            </tr>
+        </table>
+    </main>
+</div>
+
+<script>
+let completedTable = document.getElementById("completedTable");
+
+// Example tasks (you can add more)
+let tasks = [
+    {name: "Prepare Presentation", status: "Completed", priority: "Medium", due: "01 March"},
+    {name: "Complete HND Project", status: "Pending", priority: "High", due: "05 March"},
+    {name: "Submit Report", status: "Completed", priority: "High", due: "03 March"}
+];
+
+// Populate completed tasks
+let count = 0;
+tasks.forEach(task => {
+    if(task.status.toLowerCase() === "completed"){
+        count++;
+        let row = completedTable.insertRow();
+        row.innerHTML = `
+            <td>${count}</td>
+            <td>${task.name}</td>
+            <td class="completed">${task.status}</td>
+            <td>${task.priority}</td>
+            <td>${task.due}</td>
+        `;
+    }
+});
+</script>
+
+</body>
+</html>

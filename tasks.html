@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Tasks | Task Management System</title>
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6f8;
+}
+
+/* Top Bar */
+.topbar {
+    background: #1e3c72;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logout {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Layout */
+.dashboard {
+    display: flex;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    background: #2a5298;
+    min-height: 100vh;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 20px;
+}
+
+.sidebar li {
+    padding: 15px;
+    color: white;
+}
+
+.sidebar li a {
+    color: white;
+    text-decoration: none;
+}
+
+.sidebar li:hover,
+.sidebar .active {
+    background: rgba(255,255,255,0.2);
+}
+
+/* Content */
+.content {
+    flex: 1;
+    padding: 30px;
+}
+
+.content h2 {
+    margin-bottom: 20px;
+}
+
+/* Table */
+table {
+    width: 100%;
+    background: white;
+    border-collapse: collapse;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+}
+
+th {
+    background: #1e3c72;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #f2f2f2;
+}
+
+/* Status */
+.pending {
+    color: orange;
+    font-weight: bold;
+}
+
+.completed {
+    color: green;
+    font-weight: bold;
+}
+
+/* Buttons */
+.btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.edit {
+    background: #1e3c72;
+}
+
+.delete {
+    background: #c0392b;
+}
+
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <header class="topbar">
+        <h1>Task Management System</h1>
+        <a href="login.html" class="logout">Logout</a>
+    </header>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <ul>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li class="active">My Tasks</a></li>
+                <li><a href="add-task.html">Add Task</a></li>
+                <li><a href="complete.html">Completed Tasks</a></li>
+                <li><a href="profile.html">Profile</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            <h2>My Task List</h2>
+
+            <table>
+                <tr>
+                    <th>#</th>
+                    <th>Task Name</th>
+                    <th>Status</th>
+                    <th>Priority</th>
+                    <th>Due Date</th>
+                    <th>Action</th>
+                </tr>
+
+                <tr>
+                    <td>1</td>
+                    <td>Finish HND Project</td>
+                    <td class="pending">Pending</td>
+                    <td>High</td>
+                    <td>05 March</td>
+                    <td>
+                        <td>
+                           <button class="btn edit" onclick="editTask(this)">Edit</button>
+                          <button class="btn delete" onclick="deleteTask(this)">Delete</button>
+                      </td>
+
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>2</td>
+                    <td>Prepare Presentation</td>
+                    <td class="completed">Completed</td>
+                    <td>Medium</td>
+                    <td>01 March</td>
+                    <td>
+                        <button class="btn edit">Edit</button>
+                        <button class="btn delete">Delete</button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>3</td>
+                    <td>Write Documentation</td>
+                    <td class="pending">Pending</td>
+                    <td>Low</td>
+                    <td>03 March</td>
+                    <td>
+                        <button class="btn edit">Edit</button>
+                        <button class="btn delete">Delete</button>
+                    </td>
+                </tr>
+            </table>
+        </main>
+
+    </div>
+    <script>
+    function deleteTask(button) {
+        if (confirm("Are you sure you want to delete this task?")) {
+            let row = button.parentElement.parentElement;
+            row.remove();
+        }
+    }
+
+    function editTask(button) {
+        let row = button.parentElement.parentElement;
+        let cells = row.getElementsByTagName("td");
+
+        let taskName = prompt("Edit Task Name:", cells[1].innerText);
+        let status = prompt("Edit Status (Pending or Completed):", cells[2].innerText);
+        let priority = prompt("Edit Priority (High, Medium, Low):", cells[3].innerText);
+        let dueDate = prompt("Edit Due Date:", cells[4].innerText);
+
+        if (taskName && status && priority && dueDate) {
+            cells[1].innerText = taskName;
+            cells[2].innerText = status;
+            cells[3].innerText = priority;
+            cells[4].innerText = dueDate;
+
+            // Update status color
+            cells[2].className = status.toLowerCase() === "completed" ? "completed" : "pending";
+        }
+    }
+ 
+ 
+    </script>
+
+</body>
+</html>

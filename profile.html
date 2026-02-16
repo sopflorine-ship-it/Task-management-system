@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Profile | Task Management System</title>
+    <style>
+        /* Profile Card */
+.profile-card {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    width: 400px;
+}
+
+.profile-card p {
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.profile-card button {
+    padding: 10px 20px;
+    background: #1e3c72;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.profile-card button:hover {
+    background: #16325c;
+}
+
+    </style>
+</head>
+<body>
+
+<header class="topbar">
+    <h1>Task Management System</h1>
+    <a href="login.html" class="logout">Logout</a>
+</header>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <ul>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="tasks.html">My Tasks</a></li>
+            <li><a href="add-task.html">Add Task</a></li>
+            <li><a href="completed-tasks.html">Completed Tasks</a></li>
+            <li class="active"><a href="profile.html">Profile</a></li>
+        </ul>
+    </aside>
+
+    <main class="content">
+        <h2>My Profile</h2>
+
+        <div class="profile-card">
+            <p><strong>Full Name:</strong> John Doe</p>
+            <p><strong>Email:</strong> john.doe@example.com</p>
+            <p><strong>Joined:</strong> 01 March 2026</p>
+            <p><strong>Role:</strong> Student</p>
+            <button onclick="editProfile()">Edit Profile</button>
+        </div>
+    </main>
+
+</div>
+
+<script>
+function editProfile() {
+    let name = prompt("Edit Full Name:", "John Doe");
+    let email = prompt("Edit Email:", "john.doe@example.com");
+
+    if(name && email){
+        document.querySelector(".profile-card p:nth-child(1)").innerHTML = `<strong>Full Name:</strong> ${name}`;
+        document.querySelector(".profile-card p:nth-child(2)").innerHTML = `<strong>Email:</strong> ${email}`;
+        alert("Profile updated successfully!");
+    }
+}
+</script>
+
+</body>
+</html>
